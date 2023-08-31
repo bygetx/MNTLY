@@ -1,0 +1,384 @@
+{
+    "label": "Frothy Iced Matcha Green Tea Recipe",
+    "source": "Serious Eats",
+    "shareAs": "http://www.edamam.com/recipe/frothy-iced-matcha-green-tea-recipe-4bb99424e1bbc40d3cd1d891883d6745/-/2-30-ing",
+    "yield": 2.0,
+    "dietLabels": [
+        "High-Protein",
+        "Low-Fat"
+    ],
+    "healthLabels": [
+        "Sugar-Conscious",
+        "Low Sugar",
+        "Keto-Friendly",
+        "Vegan",
+        "Vegetarian",
+        "Pescatarian",
+        "Peanut-Free",
+        "Tree-Nut-Free",
+        "Alcohol-Free"
+    ],
+    "cautions": [
+        "Sulfites"
+    ],
+    "ingredientLines": [
+        "2 teaspoons (6g) Japanese matcha green tea (see note above)",
+        "8 ounces (235ml) cold water"
+    ],
+    "calories": 0.06,
+    "totalWeight": 232.796185,
+    "totalTime": 2.0,
+    "cuisineType": [
+        "american"
+    ],
+    "mealType": [
+        "lunch/dinner"
+    ],
+    "dishType": [
+        "drinks"
+    ],
+    "digest": [
+        {
+            "label": "Fat",
+            "tag": "FAT",
+            "schemaOrgTag": "fatContent",
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "g",
+            "sub": [
+                {
+                    "label": "Saturated",
+                    "tag": "FASAT",
+                    "schemaOrgTag": "saturatedFatContent",
+                    "total": 0.0,
+                    "hasRDI": true,
+                    "daily": 0.0,
+                    "unit": "g"
+                },
+                {
+                    "label": "Trans",
+                    "tag": "FATRN",
+                    "schemaOrgTag": "transFatContent",
+                    "total": 0.0,
+                    "hasRDI": false,
+                    "daily": 0.0,
+                    "unit": "g"
+                },
+                {
+                    "label": "Monounsaturated",
+                    "tag": "FAMS",
+                    "schemaOrgTag": null,
+                    "total": 0.0,
+                    "hasRDI": false,
+                    "daily": 0.0,
+                    "unit": "g"
+                },
+                {
+                    "label": "Polyunsaturated",
+                    "tag": "FAPU",
+                    "schemaOrgTag": null,
+                    "total": 0.0,
+                    "hasRDI": false,
+                    "daily": 0.0,
+                    "unit": "g"
+                }
+            ]
+        },
+        {
+            "label": "Carbs",
+            "tag": "CHOCDF",
+            "schemaOrgTag": "carbohydrateContent",
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "g",
+            "sub": [
+                {
+                    "label": "Carbs (net)",
+                    "tag": "CHOCDF.net",
+                    "schemaOrgTag": null,
+                    "total": 0.0,
+                    "hasRDI": false,
+                    "daily": 0.0,
+                    "unit": "g"
+                },
+                {
+                    "label": "Fiber",
+                    "tag": "FIBTG",
+                    "schemaOrgTag": "fiberContent",
+                    "total": 0.0,
+                    "hasRDI": true,
+                    "daily": 0.0,
+                    "unit": "g"
+                },
+                {
+                    "label": "Sugars",
+                    "tag": "SUGAR",
+                    "schemaOrgTag": "sugarContent",
+                    "total": 0.0,
+                    "hasRDI": false,
+                    "daily": 0.0,
+                    "unit": "g"
+                },
+                {
+                    "label": "Sugars, added",
+                    "tag": "SUGAR.added",
+                    "schemaOrgTag": null,
+                    "total": 0.0,
+                    "hasRDI": false,
+                    "daily": 0.0,
+                    "unit": "g"
+                }
+            ]
+        },
+        {
+            "label": "Protein",
+            "tag": "PROCNT",
+            "schemaOrgTag": "proteinContent",
+            "total": 0.010799999999999999,
+            "hasRDI": true,
+            "daily": 0.021599999999999998,
+            "unit": "g"
+        },
+        {
+            "label": "Cholesterol",
+            "tag": "CHOLE",
+            "schemaOrgTag": "cholesterolContent",
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Sodium",
+            "tag": "NA",
+            "schemaOrgTag": "sodiumContent",
+            "total": 9.131847400000002,
+            "hasRDI": true,
+            "daily": 0.3804936416666667,
+            "unit": "mg"
+        },
+        {
+            "label": "Calcium",
+            "tag": "CA",
+            "schemaOrgTag": null,
+            "total": 6.80388555,
+            "hasRDI": true,
+            "daily": 0.680388555,
+            "unit": "mg"
+        },
+        {
+            "label": "Magnesium",
+            "tag": "MG",
+            "schemaOrgTag": null,
+            "total": 2.3279618500000003,
+            "hasRDI": true,
+            "daily": 0.554276630952381,
+            "unit": "mg"
+        },
+        {
+            "label": "Potassium",
+            "tag": "K",
+            "schemaOrgTag": null,
+            "total": 0.42,
+            "hasRDI": true,
+            "daily": 0.008936170212765958,
+            "unit": "mg"
+        },
+        {
+            "label": "Iron",
+            "tag": "FE",
+            "schemaOrgTag": null,
+            "total": 0.0012,
+            "hasRDI": true,
+            "daily": 0.006666666666666666,
+            "unit": "mg"
+        },
+        {
+            "label": "Zinc",
+            "tag": "ZN",
+            "schemaOrgTag": null,
+            "total": 0.0232796185,
+            "hasRDI": true,
+            "daily": 0.21163289545454547,
+            "unit": "mg"
+        },
+        {
+            "label": "Phosphorus",
+            "tag": "P",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Vitamin A",
+            "tag": "VITA_RAE",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "\u00b5g"
+        },
+        {
+            "label": "Vitamin C",
+            "tag": "VITC",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Thiamin (B1)",
+            "tag": "THIA",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Riboflavin (B2)",
+            "tag": "RIBF",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Niacin (B3)",
+            "tag": "NIA",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Vitamin B6",
+            "tag": "VITB6A",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Folate equivalent (total)",
+            "tag": "FOLDFE",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "\u00b5g"
+        },
+        {
+            "label": "Folate (food)",
+            "tag": "FOLFD",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": false,
+            "daily": 0.0,
+            "unit": "\u00b5g"
+        },
+        {
+            "label": "Folic acid",
+            "tag": "FOLAC",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": false,
+            "daily": 0.0,
+            "unit": "\u00b5g"
+        },
+        {
+            "label": "Vitamin B12",
+            "tag": "VITB12",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "\u00b5g"
+        },
+        {
+            "label": "Vitamin D",
+            "tag": "VITD",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "\u00b5g"
+        },
+        {
+            "label": "Vitamin E",
+            "tag": "TOCPHA",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "mg"
+        },
+        {
+            "label": "Vitamin K",
+            "tag": "VITK1",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": true,
+            "daily": 0.0,
+            "unit": "\u00b5g"
+        },
+        {
+            "label": "Sugar alcohols",
+            "tag": "Sugar.alcohol",
+            "schemaOrgTag": null,
+            "total": 0.0,
+            "hasRDI": false,
+            "daily": 0.0,
+            "unit": "g"
+        },
+        {
+            "label": "Water",
+            "tag": "WATER",
+            "schemaOrgTag": null,
+            "total": 232.56338881500005,
+            "hasRDI": false,
+            "daily": 0.0,
+            "unit": "g"
+        }
+    ],
+    "Energy in kcal": 0.06,
+    "Fat in g": 0.0,
+    "Saturated in g": 0.0,
+    "Trans in g": 0.0,
+    "Monounsaturated in g": 0.0,
+    "Polyunsaturated in g": 0.0,
+    "Carbs in g": 0.0,
+    "Fiber in g": 0.0,
+    "Sugars in g": 0.0,
+    "Protein in g": 0.010799999999999999,
+    "Cholesterol in mg": 0.0,
+    "Sodium in mg": 9.131847400000002,
+    "Calcium in mg": 6.80388555,
+    "Magnesium in mg": 2.3279618500000003,
+    "Potassium in mg": 0.42,
+    "Iron in mg": 0.0012,
+    "Zinc in mg": 0.0232796185,
+    "Phosphorus in mg": 0.0,
+    "Vitamin A in \u00b5g": 0.0,
+    "Vitamin C in mg": 0.0,
+    "Thiamin (B1) in mg": 0.0,
+    "Riboflavin (B2) in mg": 0.0,
+    "Niacin (B3) in mg": 0.0,
+    "Vitamin B6 in mg": 0.0,
+    "Folate equivalent (total) in \u00b5g": 0.0,
+    "Folate (food) in \u00b5g": 0.0,
+    "Folic acid in \u00b5g": 0.0,
+    "Vitamin B12 in \u00b5g": 0.0,
+    "Vitamin D in \u00b5g": 0.0,
+    "Vitamin E in mg": 0.0,
+    "vitamin K in \u00b5g": 0.0,
+    "water in g": 232.56338881500005
+}
