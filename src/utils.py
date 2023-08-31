@@ -19,7 +19,7 @@ def pretty_write_json(data ,file_path):
         try:
             with open(file_path, "w") as output_file:
                 json.dump(data, output_file, indent=4)
-                logging.info(f"json file saved successfully from path [{file_path}]")
+                logging.info(f"json file saved successfully in path [{file_path}]")
         except Exception as e:
              raise CustomException(e,sys)
         

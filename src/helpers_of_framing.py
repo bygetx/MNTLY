@@ -1,4 +1,7 @@
-import numpy as np
+def SUGARadded():
+    return "Sugars added in g"
+def CHOCDFnet():
+    return "Carbohydrates (net) in g"
 def ENERC_KCAL():
     return "Energy in kcal"
 def FAT():
@@ -64,7 +67,8 @@ def VITK1():
 def WATER():
     return "water in g"
 def default():
-    return np.nan()
+    print("found an intruder")
+    raise Exception
 switcher = {"ENERC_KCAL": ENERC_KCAL,
             "WATER": WATER,
             "VITK1": VITK1,
@@ -97,6 +101,8 @@ switcher = {"ENERC_KCAL": ENERC_KCAL,
             "FATRN": FATRN,
             "FASAT": FASAT,
             "FAT": FAT,
+            "CHOCDF.net" : CHOCDFnet,
+            "SUGAR.added" : SUGARadded
             }
 def switch(key):
     return switcher.get(key, default)()
