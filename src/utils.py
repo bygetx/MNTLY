@@ -24,4 +24,5 @@ def pretty_write_json(data ,file_path):
              raise CustomException(e,sys)
         
 
-important_keys = ["label" , "source" , "shareAs" , "yield" , 'dietLabels' ,'healthLabels', 'cautions',"ingredientLines","calories","totalWeight","totalTime" ,"cuisineType","mealType","dishType","totalNutrients","digest" ]
+important_keys = ["label" , "source" , "shareAs" , "yield" , 'dietLabels' ,'healthLabels', 'cautions',"ingredientLines","calories","totalWeight","totalTime" ,"cuisineType","mealType","dishType","totalNutrients" ]
+

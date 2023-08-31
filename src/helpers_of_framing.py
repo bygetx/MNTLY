@@ -36,7 +36,7 @@ def ZN():
 def P():
     return "Phosphorus in mg"
 def VITA_RAE():
-    return "Vitamin A in \u00b5g"
+    return "Vitamin A in μg"
 def VITC():
     return "Vitamin C in mg"
 def THIA():
@@ -48,19 +48,19 @@ def NIA():
 def VITB6A():
     return "Vitamin B6 in mg"
 def FOLDFE():
-    return "Folate equivalent (total) in \u00b5g"
+    return "Folate equivalent (total) in μg"
 def FOLFD():
-    return "Folate (food) in \u00b5g"
+    return "Folate (food) in μg"
 def FOLAC():
-    return "Folic acid in \u00b5g"
+    return "Folic acid in μg"
 def VITB12():
-    return "Vitamin B12 in \u00b5g"
+    return "Vitamin B12 in μg"
 def VITD():
-    return "Vitamin D in \u00b5g"
+    return "Vitamin D in μg"
 def TOCPHA():
     return "Vitamin E in mg"
 def VITK1():
-    return "vitamin K in \u00b5g"
+    return "vitamin K in μg"
 def WATER():
     return "water in g"
 def default():
