@@ -14,6 +14,12 @@ from dataclasses import dataclass
 
 import pandas
 
+
+def export_existing_response():
+    pretty_write_json(list_of_dicts,os.path.join("artifacts" , "all in list4.json"))
+    print("exported final response as requests done")
+    logging.info("no more requests available ...")
+
 @dataclass
 class EDAMAMDataConfig():
     raw_json_file:str = os.path.join("artifacts" , "response.json")
@@ -41,7 +47,7 @@ class EDAMAMData():
 
     def get_info(self):
         try:
-            json_data = load_json(self.edammam_data_config.raw_json_file)["hits"]
+            json_data = load_json(self.edammam_data_config.raw_json_file).get("hits",export_existing_response)
             #pretty_write_json(json_data , os.path.join("artifacts" , "hits.json"))
             #print(f'lenght of the data in {len(json_data)}')
             return json_data
@@ -75,14 +81,14 @@ if __name__ == "__main__":
     edamam_data= EDAMAMData()
     edamam_data.get_structure_info()
     list_of_dicts = []
-    for i in range(500):
+    for i in range(450):
         make_request()        
         json_data = edamam_data.get_info()
         l2 = edamam_data.extract_features(json_data)
         list_of_dicts.extend(l2)
         print(len(list_of_dicts))
-        time.sleep(1)
+        time.sleep(0.5)
         logging.info(f"the list of dict contains data about the first{(i+2)*20}")
-    pretty_write_json(list_of_dicts,os.path.join("artifacts" , "all in list3.json"))
+    pretty_write_json(list_of_dicts,os.path.join("artifacts" , "all in list5.json"))
 
     
