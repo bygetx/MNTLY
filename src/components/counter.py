@@ -2,9 +2,9 @@ from src.utils import load_json
 import os
 from src.exception import CustomException
 import sys
-def counting():
+def counting(file):
     try:
-        list_of_dicts = load_json(os.path.join("artifacts" , "all in list.json"))
+        list_of_dicts = load_json(os.path.join("artifacts" , file ))
         uniques = []
         for j in list_of_dicts:
             if j.get("label") not in uniques:
@@ -15,4 +15,4 @@ def counting():
         raise CustomException(e,sys)
     
 if __name__ == "__main__":
-    counting()
+    counting(file = "all in list5.json")
