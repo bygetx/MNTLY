@@ -16,7 +16,7 @@ import pandas
 
 
 def export_existing_response():
-    pretty_write_json(list_of_dicts,os.path.join("artifacts" , "all in list6.json"))
+    pretty_write_json(list_of_dicts,os.path.join("artifacts" , "all in list9.json"))
     print("exported final response as requests done")
     logging.info("no more requests available ...")
 
@@ -81,7 +81,7 @@ if __name__ == "__main__":
     edamam_data= EDAMAMData()
     edamam_data.get_structure_info()
     list_of_dicts = []
-    for i in range(450):
+    for i in range(500):
         make_request()        
         json_data = edamam_data.get_info()
         l2 = edamam_data.extract_features(json_data)
@@ -89,6 +89,6 @@ if __name__ == "__main__":
         print(len(list_of_dicts))
         #time.sleep(0.5)
         logging.info(f"the list of dict contains data about the first{(i+2)*20}")
-    pretty_write_json(list_of_dicts,os.path.join("artifacts" , "all in list6.json"))
+    pretty_write_json(list_of_dicts,os.path.join("artifacts" , "all in list9.json"))
 
     

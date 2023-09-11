@@ -11,7 +11,7 @@ q = {"type":"public","ingr":"1-30","random":"true"}
 
 headers = {
 	"Accept-Language": "en",
-	"X-RapidAPI-Key": "f9a7fd73b3msh02e842207b3a678p1c1c6ajsne9d249552ee9",
+	"X-RapidAPI-Key": "1041435002msh7446b71a41c6738p1a2bd7jsn1c9b29d84c76",
 	"X-RapidAPI-Host": "edamam-recipe-search.p.rapidapi.com"
 }
 def make_request():
