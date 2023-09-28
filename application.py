@@ -97,7 +97,7 @@ async def predict_route(Gender: str = Form(description="Sex", enum=["Male", "Fem
                             description="how many meals do u usually eat vegetables?", default=2),
                         NCP: float = Form(
                             description="Number of main meals a day", default=3),
-                        CAEC: str = Form(description="CAEC", enum=[
+                        CAEC: str = Form(description="how often u eat food between meals", enum=[
                             "no", "Sometimes", "Frequently", "Always"], default="Always"),
                         SMOKE: str = Form(
                             description="smoker?", enum=["yes", "no"], default="yes"),
