@@ -1,8 +1,8 @@
 import json
 import sys
-from src.logger import logging
-from src.exception import CustomException
-
+from src.extra_files.logger import logging
+from src.extra_files.exception import CustomException
+import os
 
 
 def load_json(file_path):
@@ -23,7 +23,16 @@ def pretty_write_json(data ,file_path):
         except Exception as e:
              raise CustomException(e,sys)
         
+def create_directories(path_to_directories: list , verbose=True):
+    """Create list of directories
+    Args:
+    path_to_directories (list): list of path of directories
+    ignore_log(bool , optional): ignore if multiple dirs is to be created. defaults to false"""
 
-     
+    for path in path_to_directories:
+        os.makedirs(path , exist_ok=True)
+        if verbose:
+            logging.info(f"created directory at : {path}")
+
 important_keys = ["label" , "source" , "shareAs" , "yield" , 'dietLabels' ,'healthLabels', 'cautions',"ingredientLines","calories","totalWeight","totalTime" ,"cuisineType","mealType","dishType","totalNutrients" ]
 
