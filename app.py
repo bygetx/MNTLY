@@ -89,7 +89,7 @@ async def predict_route(Gender: str = Form(description="Sex", enum=["Male", "Fem
                             description="Height in meters", default=1.66),
                         Weight: float = Form(
                             description="Weight in kg", default=80),
-                        family_history_with_overweight: yesno = Form(
+                        family_history_with_overweight: str = Form(
                             description="is overweight common in the family?", enum=["yes", "no"], default="no"),
                         FAVC: str = Form(
                             description="Do u consume high calory food frequently?", enum=["yes", "no"], default="yes"),
