@@ -133,5 +133,4 @@ class Transform_Model_Obesity:
         with open(self.config.model_path, 'rb') as f:
             model = pickle.load(f)
         response = model.predict(transformed_data)
-        print(f"response : \t {response}")
         return response
