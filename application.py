@@ -1,4 +1,4 @@
-from fastapi import FastAPI, Form
+from fastapi import FastAPI, Form, Request
 import uvicorn
 import sys
 import os
@@ -8,6 +8,25 @@ from fastapi.responses import Response
 from src.pipeline.prediction_pipeline import PredictPipeline
 from pydantic import BaseModel
 from enum import Enum
+from src.extra_files.exception import CustomException
+from src.app_specific.advisor import Advisor
+
+
+def get_msg(d):
+    message = f'am a {d["Gender"]},{round(d["Age"])} old,classified as {d["output"]} with a BMI of {round(d["Weight"]/((d["Height"])**2),1)},i do around {round(d["FAF"])} days physical activities a week '
+    if d["family_history_with_overweight"] == "yes":
+        message += ',i have a family history with overweight'
+    if d["FAVC"] == "yes":
+        message += ',i consume high calory food frequently'
+    message += f',i eat {d["NCP"]} meals a day and i {d["CAEC"]} eat food between them'
+    if d["SMOKE"] == "yes":
+        message += ', i am a smoker'
+    message += f', i {d["CALC"]} consume alcohol and {d["TUE"]} hours use tech daily, i use {d["MTRANS"]} for transportation'
+    if d["SCC"] == "no":
+        message += ',i do not control my calories intake'
+    message += f', {d["text"]}'
+    return message
+
 
 text: str = "Predict Obesity"
 
@@ -66,11 +85,29 @@ class InputData(BaseModel):
     TUE: float
     CALC: str
     MTRANS: str
+    text: str
+
+
+templates = Jinja2Templates("templates")
 
 
 @app.get('/', tags=["authentication"])
 async def index():
     return RedirectResponse(url="/docs")
+
+
+# Define a route that renders the template
+
+
+@app.get("/render-template/")
+async def render_template(request: Request):
+    context = {
+        "request": request,
+        "title": "FastAPI + Jinja2",
+        "name": "John",
+        "message": "Welcome to FastAPI with Jinja2!",
+    }
+    return templates.TemplateResponse("temp.html", {"request": request, **context})
 
 
 @app.get('/train')
@@ -111,7 +148,7 @@ async def predict_route(Gender: str = Form(description="Sex", enum=["Male", "Fem
                             description="Hours of use of tech devices daily", default=3),
                         CALC: str = Form(description="frequency of alcohol intake", enum=[
                             "no", "Sometimes", "Frequently", "Always"], default="no"),
-                        MTRANS: str = Form(description="Means of transportation used regularly", enum=["Automobile", "Bike", "Motorbike", "Public_Transportation", "Walking"], default="Walking")):
+                        MTRANS: str = Form(description="Means of transportation used regularly", enum=["Automobile", "Bike", "Motorbike", "Public_Transportation", "Walking"], default="Walking"), text: str = Form(default="", description='any additional info???')):
     try:
         input = InputData(Gender=Gender,
                           Age=Age,
@@ -128,7 +165,8 @@ async def predict_route(Gender: str = Form(description="Sex", enum=["Male", "Fem
                           FAF=FAF,
                           TUE=TUE,
                           CALC=CALC,
-                          MTRANS=MTRANS)
+                          MTRANS=MTRANS,
+                          text=text)
         # data = {"Gender": Gender,
         #         "Age": Age,
         #         "Height": Height,
@@ -148,9 +186,37 @@ async def predict_route(Gender: str = Form(description="Sex", enum=["Male", "Fem
 
         obj = PredictPipeline()
         d = obj.predict(dict(input))
+        if not (os.path.exists(os.path.join("artifacts", "application"))):
+            os.makedirs(os.path.join(
+                "artifacts", "application"), exist_ok=True)
+        col_names = ""
+        for i in [dict(input), d]:
+            keys_i = [key for key in i.keys()]
+            key_str = ",".join(keys_i).replace("\"", "")
+            col_names += key_str + ","
+        col_names = col_names[:-1]
+        a = ",".join(str(value) for value in dict(input).values())
+        b = ",".join(str(value) for value in d.values())
+        with open(os.path.join("artifacts", "application", "personal_data_obesity_level.csv"), "w") as f:
+            f.write(col_names + "\n" + f"{a} , {b}\n")
+
+        # custom line to remove later
+        a = d.copy()
+        a.update(dict(input))
         return d
     except Exception as e:
-        raise e
+        raise CustomException(e, sys)  # type: ignore
+
+
+@app.get("/predict/advisory")
+async def recommendations():
+    try:
+        obj2 = Advisor()
+        output = obj2.get_advice()
+        return output
+    except Exception as e:
+        raise CustomException(e, sys)  # type: ignore
+
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=8080)

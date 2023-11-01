@@ -1,0 +1,2 @@
+Gender,Age,Height,Weight,family_history_with_overweight,FAVC,FCVC,NCP,CAEC,SMOKE,CH2O,SCC,FAF,TUE,CALC,MTRANS,text,output,bmr,active_cal_burn,bmr_mifflin,active_cal_burn_mifflin,bmr_harris,active_cal_burn_harris
+Male,23.0,1.73,63.0,no,no,1.0,2.0,Frequently,no,2.0,no,1.0,3.0,no,Walking, , Normal_Weight,1616.6395,1939.9674,1601.25,1921.5,1632.029,1958.4348

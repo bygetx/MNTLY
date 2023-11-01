@@ -71,9 +71,13 @@ trio==0.22.2
 trio-websocket==0.10.3
 typing_extensions==4.8.0
 tzdata==2023.3
-urllib3==2.0.4
+urllib3
 uvicorn==0.23.2
 wcwidth==0.2.6
 wsproto==1.2.0
-
+jinja2
+jsonlines
+langchain
+google-generativeai
+python-dotenv
 -e .
