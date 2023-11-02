@@ -7,65 +7,13 @@ from starlette.responses import RedirectResponse
 from fastapi.responses import Response
 from src.pipeline.prediction_pipeline import PredictPipeline
 from pydantic import BaseModel
-from enum import Enum
 from src.extra_files.exception import CustomException
 from src.app_specific.advisor import Advisor
-
-
-def get_msg(d):
-    message = f'am a {d["Gender"]},{round(d["Age"])} old,classified as {d["output"]} with a BMI of {round(d["Weight"]/((d["Height"])**2),1)},i do around {round(d["FAF"])} days physical activities a week '
-    if d["family_history_with_overweight"] == "yes":
-        message += ',i have a family history with overweight'
-    if d["FAVC"] == "yes":
-        message += ',i consume high calory food frequently'
-    message += f',i eat {d["NCP"]} meals a day and i {d["CAEC"]} eat food between them'
-    if d["SMOKE"] == "yes":
-        message += ', i am a smoker'
-    message += f', i {d["CALC"]} consume alcohol and {d["TUE"]} hours use tech daily, i use {d["MTRANS"]} for transportation'
-    if d["SCC"] == "no":
-        message += ',i do not control my calories intake'
-    message += f', {d["text"]}'
-    return message
 
 
 text: str = "Predict Obesity"
 
 app = FastAPI()
-
-
-# class GenderEnum(str, Enum):
-#     Male = "Male"
-#     Female = "Female"
-
-
-# class yesno(str, Enum):
-#     yes = "yes"
-#     no = "no"
-
-
-# class frequency(str, Enum):
-#     no = 'no'
-#     Sometimes = 'Sometimes'
-#     Frequently = 'Frequently'
-#     Always = 'Always'
-
-
-# class mtrans(str, Enum):
-#     Automobile = "Automobile"
-#     Bike = "Bike"
-#     Motorbike = "Motorbike"
-#     Public_Transportation = "Public_Transportation"
-#     Walking = "Walking"
-
-
-# class obeslvl(str, Enum):
-#     Insufficient_Weight = 'Insufficient_Weight'
-#     Normal_Weight = 'Normal_Weight'
-#     Overweight_Level_I = 'Overweight_Level_I'
-#     Overweight_Level_II = 'Overweight_Level_II'
-#     Obesity_Type_I = 'Obesity_Type_I'
-#     Obesity_Type_II = 'Obesity_Type_II'
-#     Obesity_Type_III = 'Obesity_Type_III'
 
 
 class InputData(BaseModel):
@@ -109,14 +57,14 @@ async def render_template(request: Request):
     }
     return templates.TemplateResponse("temp.html", {"request": request, **context})
 
-
-@app.get('/train')
-async def training():
-    try:
-        os.system("python main.py")
-        return Response("training successful !!")
-    except Exception as e:
-        return Response(f"error occured :  {e}")
+# train endpoint
+# @app.get('/train')
+# async def training():
+#     try:
+#         os.system("python main.py")
+#         return Response("training successful !!")
+#     except Exception as e:
+#         return Response(f"error occured :  {e}")
 
 
 @app.post("/predict")
@@ -167,22 +115,6 @@ async def predict_route(Gender: str = Form(description="Sex", enum=["Male", "Fem
                           CALC=CALC,
                           MTRANS=MTRANS,
                           text=text)
-        # data = {"Gender": Gender,
-        #         "Age": Age,
-        #         "Height": Height,
-        #         "Weight": Weight,
-        #         "family_history_with_overweight": family_history_with_overweight,
-        #         "FAVC":	FAVC,
-        #         "FCVC": FCVC,
-        #         "NCP":	NCP,
-        #         "CAEC": CAEC,
-        #         "SMOKE": SMOKE,
-        #         "CH2O": CH2O,
-        #         "SCC": SCC,
-        #         "FAF": FAF,
-        #         "TUE": TUE,
-        #         "CALC": CALC,
-        #         "MTRANS": MTRANS}
 
         obj = PredictPipeline()
         d = obj.predict(dict(input))
