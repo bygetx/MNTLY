@@ -4,7 +4,7 @@ from src.extra_files.logger import logging
 from src.extra_files.exception import CustomException
 import os
 from pathlib import Path
-
+import yaml
 
 def load_json(file_path):
     try:
@@ -46,6 +46,15 @@ def get_size(path: Path) -> str:
     str: size in KB"""
     size_in_kb = round(os.path.getsize(path)/1024)
     return f"~ {size_in_kb} KB"
+
+def load_yaml(file_path):
+    with open(file_path, 'r') as file:
+        try:
+            config = yaml.load(file, Loader=yaml.FullLoader)
+            return config
+        except yaml.YAMLError as exc:
+            print(exc)
+
 
 
 important_keys = ["label", "source", "shareAs", "yield", 'dietLabels', 'healthLabels', 'cautions',

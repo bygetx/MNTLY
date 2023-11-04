@@ -1,0 +1,21 @@
+credentials:
+  usernames:
+    jsmith:
+      email: jsmith@gmail.com
+      name: John Smith
+      password: $2b$12$.3eN5d7bqEE1CoOKhDnUSuHBIcxz4qLSyjnDpTebAGJjLNy8ayKNy # To be replaced with hashed password
+    rbriggs:
+      email: rbriggs@gmail.com
+      name: Rebecca Briggs
+      password: $2b$12$AFLNv6wXeYH8CcC9f48FyOomg15S3.cQrY31sIiCgcTXL40io/X1.
+    bygetx:
+      email: mehrezaymen2014@gmail.com
+      name: Aymen Mehrez
+      password: $2b$12$Fh3PgMnanuX2Hy8ymFKtrORH0BYaEHlLxZ9oh4p7ElSjKVSjbIWsG # To be replaced with hashed password
+cookie:
+  expiry_days: 30
+  key: albedo # Must be string
+  name: random_cookie_name
+preauthorized:
+  emails:
+    - melsby@gmail.com

@@ -4,11 +4,11 @@ import sys
 import os
 from fastapi.templating import Jinja2Templates
 from starlette.responses import RedirectResponse
-from fastapi.responses import Response
 from src.pipeline.prediction_pipeline import PredictPipeline
 from pydantic import BaseModel
 from src.extra_files.exception import CustomException
 from src.app_specific.advisor import Advisor
+from app_utils import *
 
 
 text: str = "Predict Obesity"
@@ -116,26 +116,18 @@ async def predict_route(Gender: str = Form(description="Sex", enum=["Male", "Fem
                           MTRANS=MTRANS,
                           text=text)
 
+        #initialisations
         obj = PredictPipeline()
-        d = obj.predict(dict(input))
-        if not (os.path.exists(os.path.join("artifacts", "application"))):
-            os.makedirs(os.path.join(
-                "artifacts", "application"), exist_ok=True)
-        col_names = ""
-        for i in [dict(input), d]:
-            keys_i = [key for key in i.keys()]
-            key_str = ",".join(keys_i).replace("\"", "")
-            col_names += key_str + ","
-        col_names = col_names[:-1]
-        a = ",".join(str(value) for value in dict(input).values())
-        b = ",".join(str(value) for value in d.values())
-        with open(os.path.join("artifacts", "application", "personal_data_obesity_level.csv"), "w") as f:
-            f.write(col_names + "\n" + f"{a} , {b}\n")
+        app_dir_path = os.path.join("artifacts", "application")
+        personal_data_obesity_level_path = os.path.join(app_dir_path, "personal_data_obesity_level.csv")
 
-        # custom line to remove later
-        a = d.copy()
-        a.update(dict(input))
+        #preds
+        d = obj.predict(dict(input))
+        create_directory_if_not_exists(app_dir_path)
+        merged_dict = {**dict(input), **d},#returns tuple
+        write_dict_to_csv(merged_dict[0] , personal_data_obesity_level_path)
         return d
+    
     except Exception as e:
         raise CustomException(e, sys)  # type: ignore
 

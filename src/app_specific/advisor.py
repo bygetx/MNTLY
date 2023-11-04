@@ -26,9 +26,7 @@ class SU:
 
 class Normal_Weight:
     def __init__(self, data: dict, text=""):
-        print("data in __init__: ", data)
         for k, v in data.items():
-            print(f"self.{k} = {v}")
             v = v.strip() if isinstance(v, str) else v
             setattr(self, k, v)
         self.text = text
@@ -92,17 +90,17 @@ class Normal_Weight:
         prompt_template_advice = PromptTemplate(
             input_types={"data": dict},
             input_variables=["data"],
-            template="advise me as doctor nutritionist based only on what i have provided u with and do never give me Diet Plan*, here is my data: am a {} ,{} years old, classified as {} with a BMI of {} {} {} {}, I eat {} meals a day {}, I {} consume alcohol and {} hours use tech daily, I use {} for transportation {}.".format(
-                self.Gender, self.Age, self.output, self.BMI, self.FAF, self.family_history_with_overweight, self.FAVC, self.NCP, self.CAEC, self.CALC, self.TUE, self.MTRANS, self.SCC)  # type: ignore
+            template="advise me as doctor nutritionist based only on what i have provided u with and do never give me Diet Plan*, here is my data: am a {} ,{} years old, classified as {} with a BMI of {} {} {} {}, I eat {} meals a day {}, I {} consume alcohol and {} hours use tech daily, I use {} for transportation {}. {}.".format(
+                self.Gender, self.Age, self.output, self.BMI, self.FAF, self.family_history_with_overweight, self.FAVC, self.NCP, self.CAEC, self.CALC, self.TUE, self.MTRANS, self.SCC,self.text)  # type: ignore
         )
         prompt_template_rephraser = PromptTemplate(
             input_variables=["main_advice"],
-            template="""make this message in coherent paragraph or paragraphs and more human like text:\n {main_advice} """
+            template="""make this message in coherent paragraph or paragraphs and more human like text, do not make it a letter:\n {main_advice} """
         )
 
-        advice_chain = LLMChain(verbose=True, llm=llm,
+        advice_chain = LLMChain(llm=llm,
                                 prompt=prompt_template_advice, output_key="main_advice")
-        rephrase_chain = LLMChain(verbose=True, llm=rephraser,
+        rephrase_chain = LLMChain(llm=rephraser,
                                   prompt=prompt_template_rephraser, output_key="reformulated_advice")
 
         advice_rephrase_chain = SequentialChain(chains=[advice_chain, rephrase_chain],
@@ -131,7 +129,6 @@ class Normal_Weight:
             'TUE': self.TUE,  # type: ignore
             'MTRANS': self.MTRANS,  # type: ignore
             'SCC': self.SCC}  # type: ignore
-        print("data:", data)
         advice_rephrase_chain = self.__build_chain()
         message = advice_rephrase_chain({"data": data})
         return message  # final_output
@@ -145,9 +142,6 @@ class Advisor:
         for k, v in data.items():
             v = v.strip() if isinstance(v, str) else v
             setattr(self, k, v)  # type: ignore
-
-    def get_custom_class(self):
-        pass  # type: ignore
 
     def get_advice(self, **kwargs):
         # output_class = self.get_custom_class()

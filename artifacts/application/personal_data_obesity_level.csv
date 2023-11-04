@@ -1,2 +1,2 @@
 Gender,Age,Height,Weight,family_history_with_overweight,FAVC,FCVC,NCP,CAEC,SMOKE,CH2O,SCC,FAF,TUE,CALC,MTRANS,text,output,bmr,active_cal_burn,bmr_mifflin,active_cal_burn_mifflin,bmr_harris,active_cal_burn_harris
-Male,23.0,1.73,63.0,no,no,1.0,2.0,Frequently,no,2.0,no,1.0,3.0,no,Walking, , Normal_Weight,1616.6395,1939.9674,1601.25,1921.5,1632.029,1958.4348
+Male,40.0,1.73,130.0,yes,yes,2.0,4.0,Sometimes,yes,3.5,no,1.0,2.0,Sometimes,Automobile,,Obesity_Type_II,2309.6845000000003,2771.6214000000004,2186.25,2623.5,2433.1190000000006,2919.7428000000004
