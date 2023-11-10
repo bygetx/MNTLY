@@ -159,6 +159,5 @@ cython_debug/
 #  option (not recommended) you can uncomment the following to ignore the entire idea folder.
 #.idea/
 
-artifacts/content/content/outputs/adapter_model.bin
-artifacts/content/content/outputs.zip
-artifacts/content/content.zip
+artifacts/content/*
+
