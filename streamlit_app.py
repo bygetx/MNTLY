@@ -1,13 +1,13 @@
 import streamlit as st
-import os
-import yaml
-from yaml.loader import SafeLoader
+# import os
+# import yaml
+# from yaml.loader import SafeLoader
 from pathlib import Path
 import streamlit_authenticator as stauth 
-from src.pipeline.prediction_pipeline import PredictPipeline
+# from src.pipeline.prediction_pipeline import PredictPipeline
 from application import InputData
 from app_utils import *
-from src.app_specific.advisor import Advisor
+# from src.app_specific.advisor import Advisor
 from src.extra_files.utils import load_yaml
 st.set_page_config(layout="wide")
 
@@ -93,5 +93,6 @@ elif authentication_status == True:
         expander = st.expander('chat')
         for i in range(10):
             expander.write("loreazpkojhfo^iazhfazj azifhaoz haziazhj faz fazfàazjfaz")
+
         
 

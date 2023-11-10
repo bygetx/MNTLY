@@ -1,39 +1,21 @@
-# FROM amd64/python:3.11.4
-# COPY . /app
-# WORKDIR /app
+FROM python:3.11-slim
 
-
-# RUN pip install -U pip
-# RUN pip install --upgrade setuptools
-# RUN pip install -r requirements.txt
-
-# EXPOSE 8080
-
-
-# CMD python application.py
-FROM amd64/python:3.11.4
-
-# Set environment variables
 ENV VIRTUAL_ENV=/opt/venv
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
 
-# Create the virtual environment
+WORKDIR /app
 RUN python -m venv $VIRTUAL_ENV
 
-# Make sure pip is upgraded
 RUN $VIRTUAL_ENV/bin/python -m pip install --upgrade pip
 
-# Set the working directory in the container
-WORKDIR /app
+COPY . .
 
-# Copy the current directory contents into the container at /app
-COPY . /app
-
-# Install required packages
 RUN $VIRTUAL_ENV/bin/python -m pip install -r requirements.txt
+RUN sudo apt-get install lightgbm
+EXPOSE 8501
 
-# Expose the port
-EXPOSE 8080
+#CMD $VIRTUAL_ENV/bin/python application.py
+HEALTHCHECK CMD curl --fail http://localhost:8501/_stcore/health
 
-# Set the command to run the application
-CMD $VIRTUAL_ENV/bin/python application.py
+ENTRYPOINT ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]
+

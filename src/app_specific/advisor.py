@@ -76,13 +76,6 @@ class Normal_Weight:
             # Apply the respective function to the data value
             setattr(self, key, check_functions[key](getattr(self, key)))
 
-    # def convert_kg_cal(self, value, unit: str = None) -> float:  # type: ignore
-    #     if unit == "kg":
-    #         return value*7700
-    #     elif unit == "cal":
-    #         return value/7700
-    #     else:
-    #         raise ValueError("Unsupported unit")
     def __build_chain(self):
         llm = GooglePalm(temperature=0.8)
         rephraser = GooglePalm(temperature=0.6)
@@ -128,7 +121,8 @@ class Normal_Weight:
             'CALC': self.CALC,  # type: ignore
             'TUE': self.TUE,  # type: ignore
             'MTRANS': self.MTRANS,  # type: ignore
-            'SCC': self.SCC}  # type: ignore
+            'SCC': self.SCC, # type: ignore
+            'text': self.text}  # type: ignore
         advice_rephrase_chain = self.__build_chain()
         message = advice_rephrase_chain({"data": data})
         return message  # final_output
