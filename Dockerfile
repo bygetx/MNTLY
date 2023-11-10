@@ -2,6 +2,7 @@ FROM python:3.11-slim
 
 ENV VIRTUAL_ENV=/opt/venv
 ENV PATH="$VIRTUAL_ENV/bin:$PATH"
+ENV GOOGLE_API_KEY=AIzaSyA3_a6WRMxyxvxnP9DGW9ppijCeP4oeSos
 
 WORKDIR /app
 RUN python -m venv $VIRTUAL_ENV
@@ -10,8 +11,11 @@ RUN $VIRTUAL_ENV/bin/python -m pip install --upgrade pip
 
 COPY . .
 
+
+RUN apt-get update && apt-get -y --no-install-recommends install libgomp1
+
+
 RUN $VIRTUAL_ENV/bin/python -m pip install -r requirements.txt
-RUN sudo apt-get install lightgbm
 EXPOSE 8501
 
 #CMD $VIRTUAL_ENV/bin/python application.py
