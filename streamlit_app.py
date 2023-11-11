@@ -90,9 +90,7 @@ elif authentication_status == True:
         for line in lines:
             expander.write(line)
 
-        expander = st.expander('chat')
-        for i in range(10):
-            expander.write("loreazpkojhfo^iazhfazj azifhaoz haziazhj faz fazfàazjfaz")
+        expander = st.expander('chat (under development)')
 
         
 
