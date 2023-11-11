@@ -1,0 +1,2 @@
+Gender,Age,Height,Weight,family_history_with_overweight,FAVC,FCVC,NCP,CAEC,SMOKE,CH2O,SCC,FAF,TUE,CALC,MTRANS,text,output,bmr,active_cal_burn,bmr_mifflin,active_cal_burn_mifflin,bmr_harris,active_cal_burn_harris
+Male,23.0,1.73,70.0,yes,yes,1.0,1.0,no,yes,2.0,yes,1.0,6.0,no,Automobile,am lactose intolerent and have diabetes of high degree,Normal_Weight,1698.529,2038.2348,1671.25,2005.5,1725.8080000000002,2070.9696000000004
