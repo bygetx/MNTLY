@@ -18,11 +18,11 @@ file_path = Path(__file__).parent/"accounts.yaml"
 config = load_yaml(file_path)
 
 authenticator = stauth.Authenticate(
-    config['credentials'],
-    config['cookie']['name'],
-    config['cookie']['key'],
-    config['cookie']['expiry_days'],
-    config['preauthorized']
+    config['credentials'],#type:ignore 
+    config['cookie']['name'],#type:ignore 
+    config['cookie']['key'],#type:ignore 
+    config['cookie']['expiry_days'],#type:ignore 
+    config['preauthorized']#type:ignore 
 )
 
 name , authentication_status , username = authenticator.login('login' , "main")
