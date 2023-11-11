@@ -91,6 +91,7 @@ elif authentication_status == True:
             expander.write(line)
 
         expander = st.expander('chat (under development)')
+        expander.write("We appreciate your enthusiasm and interest in our upcoming chat feature, currently under development. At MNTLY, we understand the value of seamless communication and are dedicated to delivering a high-quality chat experience for our valued clients. While we recognize the anticipation for this feature, ensuring its optimal performance and reliability is our top priority. Our development team is diligently working to refine and enhance every aspect of the chat functionality to meet and exceed your expectations. We sincerely apologize for any inconvenience caused by the wait, and we assure you that the final product will be well worth it. We thank you for your patience and understanding as we strive to provide you with a feature that elevates your interaction with our platform to new heights. Stay tuned for updates, and we look forward to bringing you an exceptional chat experience soon.")
 
         
 
